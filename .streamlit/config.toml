@@ -1,0 +1,4 @@
+# Light theme so the app matches the white-background charts.
+[theme]
+base = "light"
+primaryColor = "#257de0"
