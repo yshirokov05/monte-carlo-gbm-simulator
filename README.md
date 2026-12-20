@@ -1,5 +1,7 @@
 # Monte Carlo Price Simulator
 
+**[Open the live app](https://yshirokov-monte-carlo.streamlit.app)** (hosted free on Streamlit Community Cloud; it may take a few seconds to wake up)
+
 A single price forecast ("AAPL will be at $250 next year") is close to meaningless, because nobody knows the path a stock will take. This project simulates **10,000 possible futures** instead and shows the whole distribution: the median outcome, a bad-case 5th percentile and a good-case 95th percentile.
 
 It uses **geometric Brownian motion (GBM)**, the standard textbook model for stock prices and the same assumption behind the Black-Scholes option pricing formula. The simulation is fully vectorized in NumPy: all 2.5 million daily steps (10,000 paths × 252 days) are generated in one array operation, with no Python loop.
