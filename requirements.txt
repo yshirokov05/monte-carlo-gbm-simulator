@@ -2,5 +2,5 @@ numpy>=1.26
 pandas>=2.1
 matplotlib>=3.8
 yfinance>=0.2.54
-streamlit>=1.45
+streamlit>=1.68  # sidebar theme, Google Fonts in the theme, metric delta options
 pytest>=8.0
