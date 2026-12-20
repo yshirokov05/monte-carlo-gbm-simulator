@@ -17,16 +17,29 @@ def load_prices(tickers, start, end=None):
     """
     import yfinance as yf  # imported here so the demo mode works without it
 
-    data = yf.download(list(tickers), start=start, end=end,
-                       auto_adjust=True, progress=False)
-    if data is None or data.empty:
+    def download(symbols):
+        # threads=False downloads one ticker at a time. It's a little slower but avoids
+        # a yfinance cache error ("database is locked") that can drop tickers at random.
+        data = yf.download(list(symbols), start=start, end=end, auto_adjust=True,
+                           progress=False, threads=False)
+        if data is None or data.empty:
+            return pd.DataFrame()
+        closes = data["Close"]
+        if isinstance(closes, pd.Series):  # older yfinance returns a Series for one ticker
+            closes = closes.to_frame(name=symbols[0])
+        return closes
+
+    def missing_from(frame):
+        return [t for t in tickers if t not in frame.columns or frame[t].isna().all()]
+
+    prices = download(tickers)
+    if missing_from(prices):  # one retry for anything that failed (network hiccups happen)
+        retry = download(missing_from(prices))
+        prices = pd.concat([prices.drop(columns=retry.columns, errors="ignore"), retry], axis=1)
+
+    if prices.empty:
         raise ValueError("No prices came back. Check the tickers and your internet connection.")
-
-    prices = data["Close"]
-    if isinstance(prices, pd.Series):  # older yfinance returns a Series for one ticker
-        prices = prices.to_frame(name=tickers[0])
-
-    missing = [t for t in tickers if t not in prices.columns or prices[t].isna().all()]
+    missing = missing_from(prices)
     if missing:
         raise ValueError(f"No price data for: {', '.join(missing)}")
 
