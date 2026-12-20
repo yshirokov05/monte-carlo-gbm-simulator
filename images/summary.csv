@@ -1,15 +1,15 @@
 ,value
-"Drift (mu, yearly)",0.26184759249458506
-"Volatility (sigma, yearly)",0.2858406874378689
+"Drift (mu, yearly)",0.26184760575437716
+"Volatility (sigma, yearly)",0.28584073382661523
 Start price,337.760009765625
-Median final price,421.7911745271541
-Mean final price,440.0719361413432
-5th percentile final price,262.36674389028565
-95th percentile final price,676.6151105952879
+Median final price,421.7911746078997
+Mean final price,440.0719421890473
+5th percentile final price,262.3667237253176
+95th percentile final price,676.6151626187839
 Chance of a loss,0.2146
-VaR 95%,0.2232154893874366
-Expected shortfall 95%,0.30670954101141856
-Excess kurtosis,6.211439897070052
+VaR 95%,0.22321554908949545
+Expected shortfall 95%,0.30670960659380353
+Excess kurtosis,6.211458750354569
 Days beyond 3 std devs (actual),46.0
 Days beyond 3 std devs (normal would expect),8.1
 Trading days,3008.0
