@@ -60,18 +60,15 @@ def final_price_histogram(paths, ticker):
     start = paths[0, 0]
     fig, ax = plt.subplots(figsize=(10, 4.5))
     ax.hist(final, bins=80, color=BLUE, alpha=0.85, edgecolor="white", linewidth=0.4)
-    for value, name, color in [(np.percentile(final, 5), "5th", MUTED),
-                               (np.median(final), "Median", ORANGE),
-                               (np.percentile(final, 95), "95th", MUTED)]:
-        ax.axvline(value, color=color, linewidth=1.8, linestyle="--" if name != "Median" else "-")
-        # Put a label on the left of its line if it would otherwise run into the "Today" line.
-        left = name == "Median" and value < start
-        ax.annotate(f"{name}: ${value:,.0f}", (value, ax.get_ylim()[1] * 0.95), xytext=(-4 if left else 4, 0),
-                    textcoords="offset points", fontsize=8, color=TEXT, ha="right" if left else "left")
-    ax.axvline(start, color=TEXT, linewidth=1.2)
-    today_left = np.median(final) > start
-    ax.annotate(f"Today: ${start:,.0f}", (start, ax.get_ylim()[1] * 0.82), xytext=(-4 if today_left else 4, 0),
-                textcoords="offset points", fontsize=8, color=TEXT, ha="right" if today_left else "left")
+    # The marker lines are named in the legend (not next to the lines) so labels never overlap.
+    ax.axvline(start, color=TEXT, linewidth=1.4, label=f"Today: ${start:,.0f}")
+    ax.axvline(np.percentile(final, 5), color=MUTED, linewidth=1.8, linestyle="--",
+               label=f"5th percentile: ${np.percentile(final, 5):,.0f}")
+    ax.axvline(np.median(final), color=ORANGE, linewidth=2,
+               label=f"Median: ${np.median(final):,.0f}")
+    ax.axvline(np.percentile(final, 95), color=MUTED, linewidth=1.8, linestyle=":",
+               label=f"95th percentile: ${np.percentile(final, 95):,.0f}")
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
     ax.xaxis.set_major_formatter(lambda v, _: f"${v:,.0f}")
     ax.set_ylabel("Number of paths", color=MUTED)
     _style(ax, f"{ticker}: where the price ends up")
