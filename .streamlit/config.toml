@@ -12,6 +12,7 @@ baseRadius = "0.4rem"
 font = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&display=swap"
 headingFont = "Source Serif 4:https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
 headingFontWeights = 600
+metricValueFontSize = "1.85rem"  # fits "$1,234.56" in a quarter-width card on a laptop
 chartCategoricalColors = ["#3355B5", "#D07A1E", "#13896F", "#B83E6B", "#6B4FC8", "#7A8B2E", "#2E8FB8", "#8C5A3C"]
 
 [theme.sidebar]
