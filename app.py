@@ -71,8 +71,8 @@ c1, c2, c3, c4 = st.columns(4)
 c1.metric("Today", f"${summary['Start price']:,.2f}", border=True)
 c2.metric("Median outcome", f"${mid:,.2f}", f"{mid / summary['Start price'] - 1:+.1%}", border=True)
 c3.metric("Chance of a loss", f"{summary['Chance of a loss']:.0%}", border=True)
-c4.metric("95% Value at Risk", f"{summary['VaR 95%']:.0%}", border=True,
-          help="In 95% of paths, the loss is smaller than this.")
+c4.metric("95% VaR", f"{summary['VaR 95%']:.0%}", border=True,
+          help="Value at Risk: in 95% of paths, the loss is smaller than this.")
 
 with st.container(border=True):
     st.subheader(f"{n_paths:,} possible futures")
