@@ -1,4 +1,23 @@
-# Light theme so the app matches the white-background charts.
+# One theme shared by the three finance apps; only the accent color changes.
+# An ink-blue sidebar holds the controls; the results sit on a light page.
 [theme]
 base = "light"
-primaryColor = "#257de0"
+primaryColor = "#5B3FD0"
+backgroundColor = "#FBFCFD"
+secondaryBackgroundColor = "#EEF1F5"
+textColor = "#172033"
+borderColor = "#DCE1E8"
+showWidgetBorder = true
+baseRadius = "0.4rem"
+font = "Public Sans:https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&display=swap"
+headingFont = "Source Serif 4:https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+headingFontWeights = 600
+chartCategoricalColors = ["#3355B5", "#D07A1E", "#13896F", "#B83E6B", "#6B4FC8", "#7A8B2E", "#2E8FB8", "#8C5A3C"]
+
+[theme.sidebar]
+backgroundColor = "#172033"
+secondaryBackgroundColor = "#222D45"
+textColor = "#E4E8F0"
+borderColor = "#34415E"
+primaryColor = "#B3A4F5"
+linkColor = "#B3A4F5"
